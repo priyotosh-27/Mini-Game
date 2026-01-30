@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 120px;
+            text-align: center;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔢 Number Guessing Game</h1>
+    <p>Guess a number between <b>1 and 50</b></p>
+
+    <input type="number" id="guess" min="1" max="50">
+    <button onclick="checkGuess()">Guess</button>
+
+    <h2 id="msg"></h2>
+
+    <button onclick="location.reload()">Play Again</button>
+    <br><br>
+    <a href="index.html">⬅ Back to Games</a>
+
+    <script src="guess.js"></script>
+</body>
+
+</html>

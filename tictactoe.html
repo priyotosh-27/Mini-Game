@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe Pro</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 15px;
+            justify-content: center;
+            margin: 30px auto;
+        }
+
+        #board button {
+            font-size: 40px;
+            font-weight: bold;
+            border-radius: 15px;
+            background: rgba(0, 255, 204, 0.15);
+            color: white;
+            border: 2px solid #00ffcc;
+            cursor: pointer;
+            transition: 0.3s;
+            height: 100px;
+        }
+
+        #board button.win {
+            background: #00ff99;
+            color: black;
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #00ff99;
+            }
+
+            to {
+                box-shadow: 0 0 30px #00ff99;
+            }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .leaderboard {
+            max-width: 250px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>❌ Tic Tac Toe Pro ⭕</h1>
+
+    <div class="top-bar">
+        <select id="mode" onchange="restart()">
+            <option value="pvp">Player vs Player</option>
+            <option value="ai">Player vs Computer</option>
+        </select>
+    </div>
+
+    <div id="board">
+        <button onclick="move(0)"></button>
+        <button onclick="move(1)"></button>
+        <button onclick="move(2)"></button>
+        <button onclick="move(3)"></button>
+        <button onclick="move(4)"></button>
+        <button onclick="move(5)"></button>
+        <button onclick="move(6)"></button>
+        <button onclick="move(7)"></button>
+        <button onclick="move(8)"></button>
+    </div>
+
+    <h2 id="result"></h2>
+
+    <div class="leaderboard">
+        <h3>🏆 Leaderboard</h3>
+        <p>X Wins: <span id="xWins">0</span></p>
+        <p>O Wins: <span id="oWins">0</span></p>
+    </div>
+
+    <button onclick="restart()">Play Again</button><br><br>
+    <a href="index.html">⬅ Back</a>
+
+    <script src="script.js"></script>
+    <script src="tictactoe.js"></script>
+</body>
+
+</html>

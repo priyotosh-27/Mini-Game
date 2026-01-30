@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rock Paper Scissors Pro</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .choice {
+            width: 120px;
+            height: 120px;
+            font-size: 40px;
+            border-radius: 50%;
+            background: rgba(0, 255, 204, 0.2);
+            border: 2px solid #00ffcc;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .choice:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: rgba(0, 255, 204, 0.4);
+        }
+
+        .leaderboard {
+            max-width: 300px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .result.win {
+            color: #00ff99;
+        }
+
+        .result.lose {
+            color: #ff6666;
+        }
+
+        .result.draw {
+            color: #cccccc;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>✊ Rock Paper Scissors Pro ✋</h1>
+    <p>First to score wins the match</p>
+
+    <div class="choices">
+        <button class="choice" onclick="play('Rock')">✊</button>
+        <button class="choice" onclick="play('Paper')">✋</button>
+        <button class="choice" onclick="play('Scissors')">✌</button>
+    </div>
+
+    <h2 id="output" class="result"></h2>
+
+    <div class="leaderboard">
+        <h3>🏆 Scoreboard</h3>
+        <p>You: <span id="userScore">0</span></p>
+        <p>Computer: <span id="cpuScore">0</span></p>
+    </div>
+
+    <button onclick="resetGame()">🔁 Reset Match</button><br><br>
+    <a href="index.html">⬅ Back to Games</a>
+
+    <script src="script.js"></script>
+    <script src="rps.js"></script>
+</body>
+
+</html>
